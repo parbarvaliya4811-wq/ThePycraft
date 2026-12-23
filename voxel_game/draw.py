@@ -100,8 +100,7 @@ def draw_world(screen, blocks, cam_x, cam_y, cam_z, yaw, pitch, hit_block=None):
                     cam_x, cam_y, cam_z, yaw, pitch 
                 )
                 if vz < 0.2:
-                    behind = True
-                    break
+                    continue
                     
                 z_total += vz
                 points_2d.append(to_2d(vx, vy, vz))
@@ -121,11 +120,14 @@ def draw_world(screen, blocks, cam_x, cam_y, cam_z, yaw, pitch, hit_block=None):
     faces_to_draw.sort(key=lambda item: item[0], reverse = True)
 
     for avg_z, pts, color, is_hit in faces_to_draw:
+        if len(pts) < 3:
+            continue
         pygame.draw.polygon(screen, color, pts)
         if is_hit:
             pygame.draw.polygon(screen, (255, 255, 255), pts, 2)
 
     return len(faces_to_draw)
+
 
 
 

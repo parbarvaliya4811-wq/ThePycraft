@@ -36,6 +36,7 @@ async def main():
 
 
         pygame.display.flip()
+        pygame.image.save(screen, "/workspaces/ThePycraft/output.png")
         await asyncio.sleep(0)
 
 asyncio.run(main()) #it will start async game loop
