@@ -105,7 +105,7 @@ def draw_world(screen, blocks, cam_x, cam_y, cam_z, yaw, pitch, hit_block=None):
                     
                 z_total += vz
                 points_2d.append(to_2d(vx, vy, vz))
-                    continue
+                continue
 
 
             if block_name == "grass" and ny < 1:
@@ -114,7 +114,7 @@ def draw_world(screen, blocks, cam_x, cam_y, cam_z, yaw, pitch, hit_block=None):
                 r, g, b = base_r, base_g, base_b
 
             lit_color = (int(r * shade), int(g * shade), int(b * shade))
-            avg_z = z_total / len(points_2d)
+            avg_z = z_total / 4.0
             is_hit = ((bx, by, bz) == hit_block)
             faces_to_draw.append((avg_z, points_2d, lit_color, is_hit))
 
